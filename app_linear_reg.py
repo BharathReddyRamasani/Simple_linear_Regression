@@ -7,10 +7,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score,mean_absolute_error,root_mean_squared_error,mean_squared_error
-
 #page config
 st.set_page_config(" Simple Linear Regression",layout="centered")
-
 #load the css file
 def load_css(file):
     with open(file) as f:
@@ -35,7 +33,6 @@ st.subheader(" Dataset Preview ")
 st.dataframe(data.head())
 st.markdown('</div>',unsafe_allow_html=True)
 #------------
-
 #prepare data
 x,y=data[["total_bill"]],data["tip"]
 x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
@@ -47,7 +44,6 @@ x_test_scaled=scaler.transform(x_test)
 model=LinearRegression()
 model.fit(x_train_scaled,y_train)
 y_pred=model.predict(x_test_scaled)
-
 #------------
 #model evaluation
 r2=r2_score(y_test,y_pred)
@@ -83,9 +79,11 @@ fig,ax=plt.subplots()
 # ax.scatter(x_test,y_test,color='blue',label='Actual Tips')
 # ax.scatter(x_test,y_pred,color='red',label='Predicted Tips')
 ax.scatter(data['total_bill'],data['tip'],alpha=0.7,label='Data Points',color='blue')
-ax.plot(data['total_bill'],model.predict(scaler.transform(data[['total_bill']])),color='red',label='Regression Line')
+ax.plot(data['total_bill'],model.predict(scaler.transform(data[['total_bill']])),color='red',label='Regression Line')# for best fit line
+# ax.plot(scaler.transform(x_test),model.predict(scaler.transform(x_test)),color='green',label='Predicted Tips',linestyle='--')# for y=mx+c line
 ax.set_xlabel("Total Bill")
 ax.set_ylabel("Tip Amount")
+
 ax.legend()
 st.pyplot(fig)
 st.markdown('</div>',unsafe_allow_html=True)
